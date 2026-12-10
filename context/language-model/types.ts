@@ -17,6 +17,7 @@ export const LanguageModelTypes = [
   "Opper",
   "API Route",
   "Runcrate",
+  "Nodecode",
 ] as const;
 
 export type LanguageModelType = typeof LanguageModelTypes[number];
