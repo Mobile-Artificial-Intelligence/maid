@@ -68,6 +68,7 @@ export const LanguageModelDefinitions: Record<LanguageModelType, LanguageModelDe
     connect: connectMistral,
   },
   "DeepSeek": openAICompatible("deepseek", "https://api.deepseek.com", true),
+  "GreenPT": openAICompatible("greenpt", "https://api.greenpt.ai/v1"),
   "DaoXE": openAICompatible("daoxe", "https://api.daoxe.com/v1"),
   "Novita": openAICompatible("novita", "https://api.novita.ai/openai", true),
   "OrcaRouter": openAICompatible("orcarouter", "https://api.orcarouter.ai/v1"),

@@ -116,6 +116,19 @@ describe("LanguageModelProvider", () => {
     expect(screen.getByTestId("headers")).toHaveTextContent(JSON.stringify({ "X-Team": "a" }));
   });
 
+  it("loads GreenPT models from the EU endpoint using its own settings", async () => {
+    await AsyncStorage.multiSet([
+      ["language-model-type", "GreenPT"],
+      ["greenpt-api-key", "test-key"],
+    ]);
+    mockFetch.mockImplementation(async () => modelsResponse(["glm-5.3-flash"]));
+
+    await renderProbe();
+
+    await waitFor(() => expect(screen.getByTestId("models")).toHaveTextContent("glm-5.3-flash"));
+    expect(mockFetch.mock.calls.map(([url]) => String(url))).toEqual(["https://api.greenpt.ai/v1/models"]);
+  });
+
   it("connects only the selected provider", async () => {
     await AsyncStorage.multiSet([
       ["language-model-type", "Open AI"],
