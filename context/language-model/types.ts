@@ -8,6 +8,7 @@ export const LanguageModelTypes = [
   "Anthropic",
   "Mistral",
   "DeepSeek",
+  "GreenPT",
   "DaoXE",
   "Novita",
   "OrcaRouter",
