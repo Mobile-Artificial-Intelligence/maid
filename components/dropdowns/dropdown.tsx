@@ -69,7 +69,6 @@ function Dropdown<T>({
       color: colorScheme.onSurface,
       fontSize: 14,
       flexShrink: 1,
-      textOverflow: "ellipsis",
       maxWidth: 200,
     },
     caret: { 
@@ -153,19 +152,17 @@ function Dropdown<T>({
     </Modal>
   );
 
-  if (selectedItem && !selectedItem.selectedLabel) {
-    selectedItem.selectedLabel = selectedItem.label;
-  }
+  const selectedLabel = selectedItem?.selectedLabel ?? selectedItem?.label;
 
   return (
     <View ref={rootRef} style={styles.rootWrapper} collapsable={false}>
       <View style={styles.root}>
-        {typeof selectedItem?.selectedLabel === "string" ? (
-          <Text style={styles.label} numberOfLines={1}>
-            {selectedItem.selectedLabel}
+        {typeof selectedLabel === "string" ? (
+          <Text style={styles.label} numberOfLines={1} ellipsizeMode="tail">
+            {selectedLabel}
           </Text>
         ) : (
-          selectedItem?.selectedLabel
+          selectedLabel
         )}
         <MaterialIconButton
           icon={open ? "arrow-drop-up" : "arrow-drop-down"}
