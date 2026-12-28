@@ -17,6 +17,7 @@ export const LanguageModelTypes = [
   "Opper",
   "API Route",
   "Runcrate",
+  "Xindu",
 ] as const;
 
 export type LanguageModelType = typeof LanguageModelTypes[number];
@@ -69,6 +70,7 @@ export interface LanguageModelDefinition {
   /** Settings are stored as `<storagePrefix>-<setting>`, e.g. `open-ai-api-key`. */
   storagePrefix: string;
   defaultBaseURL?: string;
+  apiKeyURL?: string;
   /** The settings this provider stores and exposes for editing. */
   settings: ReadonlyArray<LanguageModelSetting>;
   /** The settings the client is built from; changing one rebuilds it. */
@@ -116,6 +118,7 @@ interface BaseUrlMixin {
 }
 
 interface ApiKeyMixin {
+  apiKeyURL?: string;
   apiKey: string | undefined;
   setApiKey: React.Dispatch<React.SetStateAction<string | undefined>>;
 }

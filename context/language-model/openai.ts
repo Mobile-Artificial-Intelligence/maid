@@ -32,10 +32,10 @@ export function createOpenAIClient(openai: OpenAI): LanguageModelClient {
     },
     prompt: async ({ model, messages, parameters, imagesSupported, onUpdate, shouldStop }) => {
       const stream = await openai.chat.completions.create({
+        ...parameters,
         model,
         messages: toChatMessages(messages, imagesSupported),
         stream: true,
-        ...parameters,
       }, {
         maxRetries: 3,
       });
@@ -60,7 +60,7 @@ export async function connectOpenAI(
   { baseURL, apiKey, headers }: LanguageModelSettings,
   name: string
 ): Promise<LanguageModelClient | undefined> {
-  if (!apiKey) {
+  if (!apiKey?.trim()) {
     console.warn(`${name} API key not set`);
     return;
   }
@@ -68,7 +68,7 @@ export async function connectOpenAI(
   if (!isValidURL(baseURL)) return;
 
   return createOpenAIClient(new OpenAI({
-    apiKey,
+    apiKey: apiKey.trim(),
     baseURL,
     defaultHeaders: headers,
     fetch: expoFetch as typeof fetch,
