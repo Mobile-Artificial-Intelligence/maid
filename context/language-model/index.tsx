@@ -213,6 +213,7 @@ export function LanguageModelProvider({ children }: { children: React.ReactNode 
     } : {}),
     ...(has("apiKey") ? {
       apiKey: values.apiKey,
+      apiKeyURL: definition.apiKeyURL,
       setApiKey: settings.setApiKey,
     } : {}),
     ...(has("headers") ? {
